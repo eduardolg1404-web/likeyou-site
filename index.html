@@ -5,20 +5,6 @@
 <title>Like You</title>
 
 <style>
-.btn-nav-comprar {
-  background: #ff2e93;
-  color: white;
-  padding: 10px 20px;
-  border-radius: 5px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: 0.3s;
-}
-
-.btn-nav-comprar:hover {
-  background: #e60073;
-  transform: scale(1.05);
-}
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
 
 body{background:#fff;color:#111;}
@@ -48,8 +34,12 @@ color:#333;
 font-size:14px;
 }
 
-.cart{
-cursor:pointer;
+.btn-nav-comprar{
+background:#ff2e93;
+color:white;
+padding:10px 20px;
+border-radius:5px;
+font-weight:bold;
 }
 
 /* HERO */
@@ -65,15 +55,6 @@ font-size:60px;
 }
 
 .hero span{color:#ff2e93;}
-
-.hero button{
-margin-top:20px;
-padding:15px 30px;
-background:#ff2e93;
-color:white;
-border:none;
-cursor:pointer;
-}
 
 /* GRID */
 .grid{
@@ -105,36 +86,7 @@ color:white;
 cursor:pointer;
 }
 
-/* CUSTOM */
-.custom{
-padding:100px 20px;
-text-align:center;
-}
-
-.preview{
-width:260px;
-height:320px;
-border:2px dashed #ddd;
-margin:20px auto;
-position:relative;
-display:flex;
-align-items:center;
-justify-content:center;
-}
-
-.textPreview{
-font-weight:bold;
-}
-
-/* INPUT */
-input{
-padding:12px;
-width:250px;
-margin:10px;
-border:1px solid #ddd;
-}
-
-/* CART */
+/* CARRINHO */
 .cartBox{
 position:fixed;
 right:0;
@@ -157,13 +109,6 @@ width:100%;
 cursor:pointer;
 margin-top:10px;
 }
-
-/* FOOTER */
-footer{
-padding:40px;
-text-align:center;
-color:#777;
-}
 </style>
 </head>
 
@@ -175,27 +120,23 @@ color:#777;
 <nav>
 <a href="#">Início</a>
 <a href="#produtos">Produtos</a>
-<a href="#custom">Customizar</a>
-<a href="pages/contact.html" class="btn-nav-comprar">Comprar</a>
+<a href="pages/contact.html" target="_blank" class="btn-nav-comprar">Comprar</a>
 </nav>
 
-<div class="cart" onclick="toggleCart()">🛒 <span id="count">0</span></div>
+<div onclick="toggleCart()">🛒 <span id="count">0</span></div>
 </header>
 
-<!-- HERO -->
 <section class="hero">
 <div>
 <h1>SEJA <span>ÚNICO</span></h1>
-<button onclick="goCustom()">Customizar agora</button>
 </div>
 </section>
 
-<!-- PRODUTOS -->
 <section class="grid" id="produtos">
 
 <div class="card">
 <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab">
-<p>Camiseta Street</p>
+<p>Camiseta</p>
 <p>R$ 59,90</p>
 <button onclick="add('Camiseta',59.9)">Comprar</button>
 </div>
@@ -207,39 +148,18 @@ color:#777;
 <button onclick="add('Moletom',119.9)">Comprar</button>
 </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f">
-<p>Boné</p>
-<p>R$ 39,90</p>
-<button onclick="add('Boné',39.9)">Comprar</button>
-</div>
-
 </section>
 
-<!-- CUSTOM -->
-<section class="custom" id="custom">
-<h2>Crie sua peça</h2>
-
-<input type="text" id="textInput" placeholder="Digite seu estilo">
-
-<div class="preview">
-<div class="textPreview" id="previewText">Seu texto</div>
-</div>
-
-<button class="btn" onclick="addCustom()">Adicionar ao carrinho</button>
-</section>
-
-<!-- CARRINHO -->
 <div class="cartBox" id="cartBox">
 <h2>Carrinho</h2>
 <ul id="list"></ul>
 <p id="total"></p>
-<button class="btn" onclick="finish()">Finalizar compra</button>
-</div>
 
-<footer>
-© Like You — Todos os direitos reservados
-</footer>
+<a href="pages/contact.html" target="_blank">
+<button class="btn">Finalizar Compra</button>
+</a>
+
+</div>
 
 <script>
 let cart=[];
@@ -248,13 +168,6 @@ let total=0;
 function add(name,price){
 cart.push({name,price});
 total+=price;
-update();
-}
-
-function addCustom(){
-let txt=document.getElementById("textInput").value;
-cart.push({name:"Custom: "+txt,price:79.9});
-total+=79.9;
 update();
 }
 
@@ -277,150 +190,7 @@ function toggleCart(){
 let c=document.getElementById("cartBox");
 c.style.display=c.style.display==="block"?"none":"block";
 }
-
-function goCustom(){
-document.getElementById("custom").scrollIntoView();
-}
-
-document.getElementById("textInput").addEventListener("input",e=>{
-document.getElementById("previewText").innerText=e.target.value;
-});
-
-function finish(){
-alert("Pedido realizado! (simulação)");
-}
 </script>
 
-</body>
-</html>
-<div style="text-align:center; padding: 40px; background:#fff0f6; border-radius:20px; max-width:400px; margin:auto; box-shadow:0 10px 30px rgba(0,0,0,0.08);">
-
-  <h2 style="color:#ff4da6;">Pagamento via PIX</h2>
-
-  <img src="../assets/images/qrcode.png" 
-       alt="QR Code PIX"
-       style="width:220px; border-radius:12px; margin-top:15px; box-shadow:0 10px 30px rgba(0,0,0,0.1);">
-
-  <p style="margin-top:20px; color:#555;">
-    Escaneie o QR Code para pagar<br>
-    ou use a chave abaixo:
-  </p>
-
-  <strong style="font-size:18px;">11937304437</strong>
-
-  <br><br>
-
-  <a href="https://wa.me/5511937304437" target="_blank">
-    <button style="padding:14px 30px; background:#ff4da6; color:white; border:none; border-radius:10px; font-size:16px; cursor:pointer; transition:0.3s;">
-      Enviar comprovante
-    </button>
-  </a>
-
-</div>
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Comprar - Like You</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial; }
-        body { background: #f9f9f9; color: #333; }
-        
-        .container {
-            max-width: 600px;
-            margin: 80px auto;
-            padding: 40px;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-        
-        h2 { color: #ff2e93; margin-bottom: 30px; }
-        
-        .qrcode-box {
-            background: #fff0f6;
-            padding: 30px;
-            border-radius: 15px;
-            margin: 20px 0;
-        }
-        
-        .qrcode-box img {
-            width: 220px;
-            border-radius: 12px;
-            margin: 15px 0;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        
-        .pix-key {
-            font-size: 18px;
-            font-weight: bold;
-            color: #ff2e93;
-            margin: 20px 0;
-            padding: 15px;
-            background: #fff;
-            border-radius: 8px;
-            border: 2px solid #ff2e93;
-        }
-        
-        .btn-whatsapp {
-            background: #ff2e93;
-            color: white;
-            padding: 14px 30px;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-            margin-top: 20px;
-            transition: 0.3s;
-        }
-        
-        .btn-whatsapp:hover {
-            background: #e60073;
-            transform: scale(1.05);
-        }
-        
-        .back-link {
-            display: block;
-            margin-top: 30px;
-            color: #ff2e93;
-            text-decoration: none;
-        }
-        
-        .back-link:hover {
-            text-decoration: underline;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h2>💳 Pagamento via PIX</h2>
-        
-        <div class="qrcode-box">
-            <p>Escaneie o QR Code para pagar:</p>
-            <img src="https://via.placeholder.com/220x220?text=QR+Code+PIX" alt="QR Code PIX">
-            
-            <p style="margin-top: 20px;">Ou use a chave PIX:</p>
-            <div class="pix-key">11937304437</div>
-        </div>
-        
-        <p style="margin: 20px 0; color: #666;">
-            Após realizar o pagamento, envie o comprovante pelo WhatsApp:
-        </p>
-        
-        <a href="https://wa.me/5511937304437?text=Oi!%20Gostaria%20de%20confirmar%20minha%20compra%20na%20Like%20You" 
-           target="_blank" 
-           class="btn-whatsapp">
-            📱 Enviar comprovante via WhatsApp
-        </a>
-        
-        <a href="https://eduardolg1404.github.io/likeyou-site/" class="back-link">
-            ← Voltar para a loja
-        </a>
-    </div>
 </body>
 </html>

@@ -1,126 +1,65 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Comprar - Like You</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial; }
-        body { background: #f9f9f9; color: #333; }
-        
-        header {
-            position: fixed;
-            width: 100%;
-            padding: 20px 60px;
-            background: white;
-            border-bottom: 1px solid #eee;
-            z-index: 1000;
-        }
-        
-        .logo {
-            font-weight: bold;
-            font-size: 22px;
-            color: #ff2e93;
-        }
-        
-        .container {
-            max-width: 600px;
-            margin: 150px auto;
-            padding: 40px;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-        
-        h2 { color: #ff2e93; margin-bottom: 30px; }
-        
-        .qrcode-box {
-            background: #fff0f6;
-            padding: 30px;
-            border-radius: 15px;
-            margin: 20px 0;
-        }
-        
-        .qrcode-box img {
-            width: 220px;
-            border-radius: 12px;
-            margin: 15px 0;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        
-        .pix-key {
-            font-size: 18px;
-            font-weight: bold;
-            color: #ff2e93;
-            margin: 20px 0;
-            padding: 15px;
-            background: #fff;
-            border-radius: 8px;
-            border: 2px solid #ff2e93;
-        }
-        
-        .btn-whatsapp {
-            background: #ff2e93;
-            color: white;
-            padding: 14px 30px;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-            margin-top: 20px;
-            transition: 0.3s;
-        }
-        
-        .btn-whatsapp:hover {
-            background: #e60073;
-            transform: scale(1.05);
-        }
-        
-        .back-link {
-            display: block;
-            margin-top: 30px;
-            color: #ff2e93;
-            text-decoration: none;
-        }
-        
-        .back-link:hover {
-            text-decoration: underline;
-        }
-    </style>
+<meta charset="UTF-8">
+<title>Pagamento - Like You</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f9f9f9;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+img{
+width:220px;
+margin:20px 0;
+}
+
+.pix{
+font-weight:bold;
+color:#ff2e93;
+margin:10px 0;
+}
+
+a{
+display:inline-block;
+margin-top:20px;
+padding:12px 25px;
+background:#ff2e93;
+color:white;
+text-decoration:none;
+border-radius:10px;
+}
+</style>
 </head>
+
 <body>
-    <header>
-        <div class="logo">LIKE YOU</div>
-    </header>
-    
-    <div class="container">
-        <h2>💳 Pagamento via PIX</h2>
-        
-        <div class="qrcode-box">
-            <p>Escaneie o QR Code para pagar:</p>
-            <img src="https://via.placeholder.com/220x220?text=QR+Code+PIX" alt="QR Code PIX">
-            
-            <p style="margin-top: 20px;">Ou use a chave PIX:</p>
-            <div class="pix-key">11937304437</div>
-        </div>
-        
-        <p style="margin: 20px 0; color: #666;">
-            Após realizar o pagamento, envie o comprovante pelo WhatsApp:
-        </p>
-        
-        <a href="https://wa.me/5511937304437?text=Oi!%20Realizei%20o%20pagamento%20na%20Like%20You%20e%20estou%20enviando%20o%20comprovante" 
-           target="_blank" 
-           class="btn-whatsapp">
-            📱 Enviar comprovante via WhatsApp
-        </a>
-        
-        <a href="../index.html" class="back-link">
-            ← Voltar para a loja
-        </a>
-    </div>
+
+<div class="container">
+<h2>Pagamento via PIX</h2>
+
+<img src="../assets/qrcode.png">
+
+<p>Chave PIX:</p>
+<div class="pix">11937304437</div>
+
+<a href="https://wa.me/5511937304437" target="_blank">
+Enviar comprovante
+</a>
+
+</div>
+
 </body>
 </html>
